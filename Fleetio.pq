@@ -20,7 +20,7 @@ SchemaTable = #table(
 );
 
 GetSchemaForEntity = (entity as text) as type =>
-    try SchemaTable{[Entity = entity]}[Type] otherwise error "Cannot find entiy: '" & entity * "'";
+    try SchemaTable{[Entity = entity]}[Type] otherwise error "Cannot find entity: '" & entity & "'";
 
 [DataSource.Kind="Fleetio", Publish="Fleetio.Publish"]
 shared Fleetio.Contents = () => FleetioNavTable(BaseUrl) as table;
@@ -45,7 +45,7 @@ FleetioNavTable = (url as text) as table =>
     in
         navTable;
 /*
-Funtion to pass through the actual rest call to Fleetio
+Function to pass through the actual rest call to Fleetio
 
 Args:
     url (text): the url endpoint for the Fleetio API path
@@ -253,8 +253,8 @@ ContactsType = type table [
     city = nullable text,
     region = nullable text,
     postal_code = nullable text,
-    county = nullable text,
-    emplyee_number = nullable text,
+    country = nullable text,
+    employee_number = nullable text,
     job_title = nullable text,
     license_class = nullable text,
     license_number = nullable text,
@@ -289,12 +289,12 @@ IssuesType = type table [
     closed_note = text,
     due_date = nullable text,
     due_meter_value = nullable text,
-    due_secondard_meter_value = nullable text,
+    due_secondary_meter_value = nullable text,
     is_overdue = text,
     issue_priority = any,
     resolvable = any,
     creation_type = text,
-    attached_permissions = any,
+    attachment_permissions = any,
     asset = any,
     asset_type = text,
     submitted_inspection_form = any,
@@ -313,9 +313,9 @@ SubmittedInspectionFormsType = type table [
     submitted_at = text,
     date = text,
     failed_items = number,
-    starting_lattitude = number,
+    starting_latitude = number,
     starting_longitude = number,
-    submitted_lattitude = number,
+    submitted_latitude = number,
     submitted_longitude = number,
     inspection_form = any,
     user = any,
@@ -359,7 +359,7 @@ VehiclesType = type table [
     fuel_entries_count = Int64.Type,
     service_entries_count = Int64.Type,
     service_reminders_count = Int64.Type,
-    vehile_renewal_reminders_count = Int64.Type,
+    vehicle_renewal_reminders_count = Int64.Type,
     comments_count = Int64.Type,
     documents_count = Int64.Type,
     images_count = Int64.Type,
@@ -392,7 +392,7 @@ ExpenseEntriesType = type table [
     notes = nullable text,
     expense_entry_type_id = Int64.Type,
     expense_entry_type_name = text,
-    occured_at = text,
+    occurred_at = text,
     vehicle_id = Int64.Type,
     vendor_id = nullable Int64.Type,
     custom_fields = any,
@@ -415,7 +415,7 @@ PartsType = type table [
     attachment_permissions = any,
     custom_fields = any,
     part_manufacturer = any,
-    part_categrory = any
+    part_category = any
 ];
 
 PurchaseOrdersType = type table [
@@ -453,7 +453,7 @@ PurchaseOrdersType = type table [
     purchased_by_id = nullable Int64.Type,
     rejected_by_id = nullable Int64.Type,
     received_partial_by_id = nullable Int64.Type,
-    recieved_fully_by_id = nullable Int64.Type,
+    received_full_by_id = nullable Int64.Type,
     submitted_for_approval_by_id = nullable Int64.Type,
     purchase_order_status_id = nullable Int64.Type,
     part_location_id = nullable Int64.Type,
@@ -490,7 +490,7 @@ ServiceEntriesType = type table [
     work_order_id = nullable Int64.Type,
     is_sample = text,
     primary_meter_entry = any,
-    secondard_meter_entry = any,
+    secondary_meter_entry = any,
     attachment_permissions = any,
     custom_fields = any,
     labels = any,
@@ -509,7 +509,7 @@ ServiceEntriesType = type table [
     discount_cents = number,
     tax_1_cents = number,
     tax_2_cents = number,
-    total_account_cents = number
+    total_amount_cents = number
 ];
 
 FuelEntriesType = type table [
@@ -538,7 +538,7 @@ FuelEntriesType = type table [
     uk_gallons = text,
     uk_gallons_per_hr = nullable text,
     us_gallons = text,
-    us_gallons_per_hour = nullable text,
+    us_gallons_per_hr = nullable text,
     liters = nullable text,
     liters_per_hr = nullable text,
     lp100k = nullable text,
