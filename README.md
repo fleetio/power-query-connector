@@ -10,11 +10,11 @@ The Fleetio Power Query Connector allows you to connect directly to the Fleetio 
 1. Download our **Fleetio.mez** file from this repo (located in `bin/AnyCPU/Debug`)
 2. Open Power BI, and go to **File > Options and settings > Options > Security > Data Extensions**. Check the option **(Not Recommended) Allow any extension to load without validation or warning**
 3. Restart Power BI Desktop
-4. Go to **Get Data** and search fro **Fleetio(Beta)(Custom)**
+4. Go to **Get Data** and search for **Fleetio(Beta)(Custom)**
 5. After, simply follow the prompts from Power BI to get your data connected
 
 ## Run Locally
-In order to run our connector locally, the best way to is run using the [Microsoft Power Query SDK](https://learn.microsoft.com/en-us/power-query/install-sdk)
+In order to run our connector locally, the best way is to run using the [Microsoft Power Query SDK](https://learn.microsoft.com/en-us/power-query/install-sdk)
 1. Install the [Power Query SDK](https://learn.microsoft.com/en-us/power-query/install-sdk#installing-the-power-query-sdk) extension for VS Code
 2. Clone this repo to your local machine, and open up VS Code with the repo
 3. Although we have provided the pre-built .Mez file in this repo, it is best practice to rebuild it on your machine. To do so, simply in the VS Code command palette choose `build: Build connector project using MakePQX`
