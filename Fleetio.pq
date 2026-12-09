@@ -1,5 +1,5 @@
 // This file contains your Data Connector logic
-[Version = "1.0.0"]
+[Version = "0.1.1"]
 section Fleetio;
 
 BaseUrl = "https://secure.fleetio.com/api/";
